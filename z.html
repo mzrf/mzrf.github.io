@@ -8,72 +8,51 @@
   *{box-sizing:border-box}
   :root{
     --bg:#0e1014; --panel:#161a21; --panel2:#1c212b; --line:#262c38;
-    --txt:#e7eaf0; --mut:#8a93a5; --acc:#4f8cff; --warn:#f0a33a; --danger:#ff5d5d; --ok:#3ac17a;
+    --txt:#e7eaf0; --mut:#8a93a5; --acc:#4f8cff; --warn:#f0a33a; --danger:#ff5d5d;
   }
   html,body{margin:0;padding:0}
-  body{
-    min-height:100vh; background:radial-gradient(1100px 560px at 50% -12%,#1a2233,#0e1014 62%);
-    color:var(--txt); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  input,button,textarea{font-family:inherit}
-  /* ===== 入口卡片 ===== */
+  body{min-height:100vh;background:radial-gradient(1100px 560px at 50% -12%,#1a2233,#0e1014 62%);
+    color:var(--txt);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  input,button{font-family:inherit}
   .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
   .card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 24px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
   .brand{font-size:18px;font-weight:600;letter-spacing:.5px}
   .sub{color:var(--mut);font-size:13px;margin:6px 0 20px}
-  .card input[type=password],.card input[type=text]{width:100%;height:44px;background:#0f131a;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:0 12px;font-size:14px;outline:none;margin-bottom:10px}
-  .card input:focus{border-color:var(--acc)}
-  .msg{color:var(--danger);font-size:12.5px;min-height:18px;margin-top:10px}
+  .field{margin-bottom:10px}
+  .field span{display:block;font-size:12px;color:var(--mut);margin-bottom:5px}
+  .field input{width:100%;height:44px;background:#0f131a;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:0 12px;font-size:14px;outline:none}
+  .field input:focus{border-color:var(--acc)}
+  .msg{color:var(--danger);font-size:12.5px;min-height:18px;margin-top:8px}
   .tip{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.7}
   .cd{font-size:34px;font-weight:600;letter-spacing:2px;color:var(--warn);text-align:center;margin:18px 0 6px;font-variant-numeric:tabular-nums}
   .spin{width:22px;height:22px;border:2px solid #2a323f;border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite;margin:6px 0 2px}
   @keyframes sp{to{transform:rotate(360deg)}}
-  /* ===== 按钮 ===== */
   .btn{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer;font-size:13px;transition:.15s}
   .btn:hover{border-color:#3b465a}
   .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
   .btn.primary:hover{filter:brightness(1.08)}
   .btn:disabled{opacity:.55;cursor:default}
   .btn.block{width:100%;height:44px;font-size:14px}
-  .btn.ghost{background:transparent}
-  /* ===== 主界面 ===== */
   .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 20px;background:rgba(14,16,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .grow{flex:1}
   .pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#1e2531;color:var(--mut);font-size:12px}
-  .pill.warn{background:rgba(240,163,58,.14);color:var(--warn)}
-  .pill.warn.off{display:none}
   .wrap{max-width:1080px;margin:0 auto;padding:20px}
   .bar{display:flex;gap:10px;margin-bottom:14px}
   .search{flex:1;height:40px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:0 14px;outline:none}
   .search:focus{border-color:var(--acc)}
   .tablebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:780px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
   th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
   th{font-weight:500;color:var(--mut);font-size:12.5px;background:#12161d;white-space:nowrap}
   tbody tr:last-child td{border-bottom:none}
   tbody tr:hover{background:#181d26}
   td.op{white-space:nowrap;text-align:right}
-  .pwd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px}
+  .pwd{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
   .mut{color:var(--mut);font-style:normal}
   .mini{height:26px;padding:0 9px;margin-left:6px;border-radius:7px;border:1px solid var(--line);background:#1b212b;color:var(--mut);font-size:12px;cursor:pointer}
   .mini:hover{color:var(--txt);border-color:#3b465a}
-  .mini.danger:hover{color:var(--danger);border-color:rgba(255,93,93,.5)}
-  .empty{display:none;padding:38px;text-align:center;color:var(--mut);font-size:13px}
+  .empty{display:none;padding:34px;text-align:center;color:var(--mut);font-size:13px}
   .foot{color:#5d6675;font-size:12px;text-align:center;padding:18px 0 6px}
-  /* ===== 弹层 ===== */
-  .mask{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:20}
-  .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:21;width:min(520px,calc(100vw - 32px));
-    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 24px 64px rgba(0,0,0,.6)}
-  .modal h3{margin:0 0 6px;font-size:15px;font-weight:600}
-  .modal p{margin:0 0 14px;color:var(--mut);font-size:12.5px}
-  .modal label{display:block;margin-bottom:12px;font-size:12.5px;color:var(--mut)}
-  .modal input{width:100%;height:40px;margin-top:6px;background:#0f131a;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:0 11px;font-size:13.5px;outline:none}
-  .modal textarea{width:100%;height:132px;margin-top:8px;resize:vertical;background:#0f131a;border:1px solid var(--line);border-radius:9px;color:var(--txt);
-    padding:10px 11px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none;word-break:break-all}
-  .modal textarea:focus{border-color:var(--acc)}
-  .modal input:focus{border-color:var(--acc)}
-  .modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
   .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,10px);background:#232a36;border:1px solid var(--line);
     color:var(--txt);font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:40}
   .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -85,72 +64,46 @@
 <script>
 (function(){
   "use strict";
-
-  /* ===== 常量 ===== */
-  var POOL = "pool.dat";
+  var POOL = "data/pool.dat";
   var ITER = 310000;
   var app = document.getElementById("app");
+  var DATA = null;
+  var S = { view:"boot", key:null, items:[], q:"", show:{}, note:"" };
+  var busy = false;
 
-  var DATA = null;      // {v,f,sv,sk,mark,payload,checkTag}
-  var S = { view:"boot", key:null, items:[], dirty:false, q:"", editing:-1, show:{}, note:"" };
-
-  /* ===== 工具 ===== */
   function esc(s){
-    return String(s == null ? "" : s)
-      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-  }
-  function b64enc(buf){
-    var b = new Uint8Array(buf), s = "";
-    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
-    return btoa(s);
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+      .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
   function b64dec(str){
     var s = atob(str), b = new Uint8Array(s.length);
-    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    for (var i=0;i<s.length;i++) b[i] = s.charCodeAt(i);
     return b;
   }
   function hex(buf){
     var b = new Uint8Array(buf), s = "";
-    for (var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
+    for (var i=0;i<b.length;i++) s += ("0"+b[i].toString(16)).slice(-2);
     return s;
   }
-  function rand(n){ return crypto.getRandomValues(new Uint8Array(n)); }
   var subtle = (window.crypto && crypto.subtle) ? crypto.subtle : null;
 
   function deriveHex(raw, saltB64){
-    var salt = b64dec(saltB64);
     var enc = new TextEncoder().encode(raw);
-    return subtle.importKey("raw", enc, "PBKDF2", false, ["deriveBits"])
-      .then(function(km){
-        return subtle.deriveBits({ name:"PBKDF2", salt:salt, iterations:ITER, hash:"SHA-256" }, km, 256);
-      }).then(hex);
+    return subtle.importKey("raw", enc, "PBKDF2", false, ["deriveBits"]).then(function(km){
+      return subtle.deriveBits({ name:"PBKDF2", salt:b64dec(saltB64), iterations:ITER, hash:"SHA-256" }, km, 256);
+    }).then(hex);
   }
   function deriveKey(raw, saltB64){
-    var salt = b64dec(saltB64);
     var enc = new TextEncoder().encode(raw);
-    return subtle.importKey("raw", enc, "PBKDF2", false, ["deriveKey"])
-      .then(function(km){
-        return subtle.deriveKey({ name:"PBKDF2", salt:salt, iterations:ITER, hash:"SHA-256" },
-          km, { name:"AES-GCM", length:256 }, false, ["encrypt","decrypt"]);
-      });
-  }
-  function seal(items, key){
-    var iv = rand(12);
-    var pt = new TextEncoder().encode(JSON.stringify(items));
-    return subtle.encrypt({ name:"AES-GCM", iv:iv }, key, pt).then(function(ct){
-      var all = new Uint8Array(ct);
-      return {
-        mark: b64enc(iv),
-        payload: b64enc(all.slice(0, all.length - 16)),
-        checkTag: b64enc(all.slice(all.length - 16))
-      };
+    return subtle.importKey("raw", enc, "PBKDF2", false, ["deriveKey"]).then(function(km){
+      return subtle.deriveKey({ name:"PBKDF2", salt:b64dec(saltB64), iterations:ITER, hash:"SHA-256" },
+        km, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
     });
   }
-  function open_(pack, key){
+  function unseal(pack, key){
     var iv = b64dec(pack.mark), body = b64dec(pack.payload), tag = b64dec(pack.checkTag);
     var buf = new Uint8Array(body.length + tag.length);
-    buf.set(body, 0); buf.set(tag, body.length);
+    buf.set(body,0); buf.set(tag,body.length);
     return subtle.decrypt({ name:"AES-GCM", iv:iv }, key, buf)
       .then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)); });
   }
@@ -178,12 +131,11 @@
       if (!until){ clearInterval(ticker); render(); return; }
       if (el){
         var s = Math.max(0, Math.ceil((until - Date.now())/1000));
-        el.textContent = ("0" + Math.floor(s/60)).slice(-2) + ":" + ("0" + (s%60)).slice(-2);
+        el.textContent = ("0"+Math.floor(s/60)).slice(-2) + ":" + ("0"+(s%60)).slice(-2);
       }
     }, 500);
   }
 
-  /* ===== 提示 / 复制 ===== */
   var toastT = null;
   function toast(m){
     var t = document.getElementById("toast");
@@ -199,47 +151,30 @@
     } else fb();
     function fb(){
       var t = document.createElement("textarea");
-      t.value = txt; t.style.position = "fixed"; t.style.opacity = "0";
+      t.value = txt; t.style.position="fixed"; t.style.opacity="0";
       document.body.appendChild(t); t.select();
-      try { document.execCommand("copy"); toast("已复制"); } catch(e){ toast("复制失败，请手动选择"); }
+      try { document.execCommand("copy"); toast("已复制"); } catch(e){ toast("请手动复制"); }
       t.remove();
     }
   }
+  function say(t){
+    var m = document.getElementById("msg");
+    if (m) m.textContent = t || "";
+    else S.note = t || "";
+  }
 
   /* ===== 视图 ===== */
-  function card(inner){
-    return '<div class="gate"><div class="card">' + inner + '</div></div>';
-  }
+  function card(inner){ return '<div class="gate"><div class="card">' + inner + '</div></div>'; }
 
   function bootHTML(){
-    return card('<div class="brand">记录面板</div>'
-      + '<div class="sub">正在读取数据…</div>'
-      + '<div class="spin"></div>');
+    return card('<div class="brand">记录面板</div><div class="sub">正在读取数据…</div><div class="spin"></div>');
   }
 
-  function manualHTML(){
+  function failHTML(){
     return card('<div class="brand">记录面板</div>'
-      + '<div class="sub">未能自动读取数据文件</div>'
-      + '<textarea id="raw" placeholder="把 pool.dat 的内容粘贴到这里"></textarea>'
-      + '<button class="btn primary block" data-act="loadText" style="margin-top:10px">载入</button>'
-      + '<label class="btn ghost block" style="display:flex;align-items:center;justify-content:center;margin-top:10px;cursor:pointer">'
-      + '选择 pool.dat 文件<input id="file" type="file" accept=".dat,.json,.txt" style="display:none">'
-      + '</label>'
-      + '<button class="btn block" data-act="retry" style="margin-top:10px">重新读取</button>'
-      + '<div class="msg" id="msg"></div>'
-      + '<div class="tip">直接双击打开本地文件时浏览器不允许外部读取；放到 GitHub Pages 或任意 http 目录下打开即可自动读取。</div>');
-  }
-
-  function setupHTML(){
-    return card('<div class="brand">记录面板</div>'
-      + '<div class="sub">首次使用，设置一个访问口令</div>'
-      + '<form id="fs" autocomplete="off">'
-      + '<input id="p1" type="password" placeholder="设置口令（至少 6 位）" autocomplete="new-password" autofocus>'
-      + '<input id="p2" type="password" placeholder="再次输入" autocomplete="new-password">'
-      + '<button class="btn primary block" type="submit" id="go">创建并生成 pool.dat</button>'
-      + '</form>'
-      + '<div class="msg" id="msg"></div>'
-      + '<div class="tip">生成后会下载一个 pool.dat，把它和 a.html 一起放在仓库同一目录即可。</div>');
+      + '<div class="sub">数据文件读取失败</div>'
+      + '<button class="btn primary block" id="re">重试</button>'
+      + '<div class="tip">请确认仓库里存在 data/pool.dat，且与 z.html 处于同一站点。</div>');
   }
 
   function gateHTML(){
@@ -251,9 +186,12 @@
         + '<div class="msg" style="color:var(--mut);text-align:center">倒计时结束后可重新输入</div>');
     }
     return card('<div class="brand">记录面板</div>'
-      + '<div class="sub">输入访问口令以继续</div>'
-      + '<form id="fg" autocomplete="off">'
-      + '<input id="pw" type="password" placeholder="访问口令" autocomplete="off" autofocus>'
+      + '<div class="sub">输入口令以查看</div>'
+      + '<form id="fg" autocomplete="on">'
+      + '<div class="field"><span>标识</span>'
+      + '<input name="u" id="uid" autocomplete="username" value="panel" spellcheck="false"></div>'
+      + '<div class="field"><span>口令</span>'
+      + '<input name="p" id="pw" type="password" autocomplete="current-password" placeholder="口令" autofocus></div>'
       + '<button class="btn primary block" type="submit" id="go">进入</button>'
       + '</form>'
       + '<div class="msg" id="msg"></div>');
@@ -263,34 +201,26 @@
     return '<header class="top">'
       + '<span class="brand" style="font-size:15px">记录面板</span>'
       + '<span class="pill" id="cnt">0 条</span>'
-      + '<span class="pill warn off" id="dirty">未写入 pool.dat</span>'
       + '<span class="grow"></span>'
       + '<button class="btn" data-act="lock">锁定</button>'
-      + '<button class="btn" data-act="add">新增</button>'
-      + '<button class="btn primary" data-act="save">保存并生成 pool.dat</button>'
       + '</header>'
       + '<main class="wrap">'
       + '<div class="bar"><input id="q" class="search" placeholder="搜索网址 / 账号 / 备注" value="' + esc(S.q) + '"></div>'
       + '<div class="tablebox">'
-      + '<table><thead><tr><th style="width:26%">网址</th><th style="width:18%">账号</th><th style="width:16%">密码</th><th>备注</th><th class="op">操作</th></tr></thead>'
+      + '<table><thead><tr><th style="width:28%">网址</th><th style="width:20%">账号</th><th style="width:18%">密码</th><th>备注</th><th class="op">操作</th></tr></thead>'
       + '<tbody id="rows"></tbody></table>'
-      + '<div class="empty" id="empty">暂无记录，点击「新增」开始</div>'
+      + '<div class="empty" id="empty">暂无记录</div>'
       + '</div>'
-      + '<div class="foot">口令与明文只在本机浏览器内存中处理，不发送任何网络请求</div>'
+      + '<div class="foot">只读视图，内容仅在本地解密</div>'
       + '</main>'
-      + '<div id="editor"></div>'
       + '<div id="toast" class="toast"></div>';
   }
 
   function render(){
     if (S.view === "boot") app.innerHTML = bootHTML();
-    else if (S.view === "manual"){
-      app.innerHTML = manualHTML();
-      document.getElementById("file").addEventListener("change", onFile);
-    }
-    else if (S.view === "setup"){
-      app.innerHTML = setupHTML();
-      document.getElementById("fs").addEventListener("submit", submitSetup);
+    else if (S.view === "fail"){
+      app.innerHTML = failHTML();
+      document.getElementById("re").addEventListener("click", boot);
     }
     else if (S.view === "gate"){
       app.innerHTML = gateHTML();
@@ -300,7 +230,7 @@
     }
     else if (S.view === "vault"){
       app.innerHTML = vaultHTML();
-      paintRows(); updateMeta();
+      paintRows();
     }
     if (S.note){
       var m = document.getElementById("msg");
@@ -308,99 +238,24 @@
       S.note = "";
     }
   }
-  function say(t){
-    var m = document.getElementById("msg");
-    if (m) m.textContent = t || "";
-    else S.note = t || "";
-  }
 
-  /* ===== 读取 pool.dat ===== */
+  /* ===== 读取数据 ===== */
   function boot(){
-    if (!subtle){
-      S.view = "manual";
-      render();
-      say("当前环境不支持本地加解密，请用 Chrome / Edge / Safari 打开");
-      return;
-    }
+    if (!subtle){ S.view = "fail"; render(); return; }
     S.view = "boot"; render();
-    var url = POOL + "?t=" + Date.now();
-    fetch(url, { cache:"no-store" })
-      .then(function(r){
-        if (r.status === 404) return "";
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.text();
-      })
+    fetch(POOL + "?t=" + Date.now(), { cache:"no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function(txt){
-        if (!txt){ S.view = "setup"; render(); return; }
         var d = null;
         try { d = JSON.parse(txt); } catch(e){ d = null; }
-        if (!d || !d.f){ S.view = "setup"; render(); return; }
-        DATA = d; S.view = "gate"; render();
+        if (!d || !d.f || !d.sv || !d.sk || !d.payload){ S.view = "fail"; render(); return; }
+        DATA = d;
+        S.view = "gate"; render();
       })
-      .catch(function(){
-        S.view = "manual"; render();
-      });
+      .catch(function(){ S.view = "fail"; render(); });
   }
 
-  function acceptText(txt){
-    var d = null;
-    try { d = JSON.parse(String(txt).trim()); } catch(e){ return false; }
-    if (!d || !d.f || !d.payload) return false;
-    DATA = d; S.view = "gate"; render();
-    return true;
-  }
-
-  function onFile(e){
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var fr = new FileReader();
-    fr.onload = function(){
-      if (!acceptText(fr.result)) say("文件内容无法识别");
-    };
-    fr.readAsText(f);
-  }
-
-  /* ===== 设置口令 ===== */
-  var busy = false;
-  function submitSetup(e){
-    e.preventDefault();
-    if (busy) return;
-    var a = document.getElementById("p1").value;
-    var b = document.getElementById("p2").value;
-    if (a.length < 6){ say("口令至少 6 位"); return; }
-    if (a !== b){ say("两次输入不一致"); return; }
-
-    busy = true;
-    var go = document.getElementById("go");
-    go.disabled = true; go.textContent = "生成中…";
-    say("");
-
-    var sv = b64enc(rand(16));
-    var sk = b64enc(rand(16));
-    var key = null;
-
-    deriveHex(a, sv).then(function(fp){
-      return deriveKey(a, sk).then(function(k){
-        key = k;
-        DATA = { v:1, f:fp, sv:sv, sk:sk };
-        return seal([], k);
-      });
-    }).then(function(pack){
-      DATA.mark = pack.mark; DATA.payload = pack.payload; DATA.checkTag = pack.checkTag;
-      S.key = key; S.items = []; S.dirty = true;
-      S.view = "vault"; S.q = ""; S.show = {};
-      busy = false;
-      render();
-      openPool();
-    }).catch(function(){
-      busy = false;
-      var g = document.getElementById("go");
-      if (g){ g.disabled = false; g.textContent = "创建并生成 pool.dat"; }
-      say("生成失败，请重试");
-    });
-  }
-
-  /* ===== 登录 ===== */
+  /* ===== 校验 ===== */
   function submitGate(e){
     e.preventDefault();
     if (busy) return;
@@ -412,50 +267,44 @@
     go.disabled = true; go.textContent = "校验中…";
     say("");
 
-    Promise.all([deriveHex(raw, DATA.sv), deriveKey(raw, DATA.sk)])
-      .then(function(r){
-        var fp = r[0], key = r[1];
-        if (fp !== DATA.f) throw new Error("MISMATCH");
-        return open_(DATA, key).then(function(items){
-          S.key = key; S.items = items || [];
-          S.view = "vault"; S.dirty = false; S.q = ""; S.show = {};
-          lkWrite({ n:0, until:0 });
-          busy = false;
-          render();
-        });
-      })
-      .catch(function(err){
-        busy = false;
-        var bad = (err && err.message === "MISMATCH");
-        var o = lkRead();
-        var n = (o.n || 0) + 1;
-        if (bad){
-          if (n >= 3){
-            lkWrite({ n:0, until: Date.now() + 30*60*1000 });
-            render();
-          } else {
-            lkWrite({ n:n, until:0 });
-            render();
-            say("口令错误，还可尝试 " + (3 - n) + " 次");
-            var p = document.getElementById("pw"); if (p) p.focus();
-          }
-        } else {
-          render();
-          say("数据无法解开，pool.dat 可能被改动过");
-        }
+    Promise.all([deriveHex(raw, DATA.sv), deriveKey(raw, DATA.sk)]).then(function(r){
+      if (r[0] !== DATA.f) throw new Error("MISMATCH");
+      return unseal(DATA, r[1]).then(function(items){
+        S.key = r[1]; S.items = items || [];
+        S.view = "vault"; S.q = ""; S.show = {};
+        lkWrite({ n:0, until:0 });
+        busy = false; render();
       });
+    }).catch(function(err){
+      busy = false;
+      var bad = (err && err.message === "MISMATCH");
+      var o = lkRead(), n = (o.n || 0) + 1;
+      if (bad){
+        if (n >= 3){
+          lkWrite({ n:0, until: Date.now() + 30*60*1000 });
+          render();
+        } else {
+          lkWrite({ n:n, until:0 });
+          render();
+          say("口令错误，还可尝试 " + (3 - n) + " 次");
+          var p = document.getElementById("pw"); if (p) p.focus();
+        }
+      } else {
+        render();
+        say("数据无法解开，文件可能被改动过");
+      }
+    });
   }
 
   /* ===== 列表 ===== */
   function paintRows(){
     var tb = document.getElementById("rows");
     if (!tb) return;
-    var q = S.q.trim().toLowerCase();
-    var html = "";
-    for (var i = 0; i < S.items.length; i++){
+    var q = S.q.trim().toLowerCase(), html = "";
+    for (var i=0;i<S.items.length;i++){
       var it = S.items[i];
       if (q){
-        var hay = ((it.u||"") + " " + (it.a||"") + " " + (it.r||"")).toLowerCase();
+        var hay = ((it.u||"")+" "+(it.a||"")+" "+(it.r||"")).toLowerCase();
         if (hay.indexOf(q) < 0) continue;
       }
       html += '<tr>'
@@ -464,137 +313,28 @@
         + '<td><span class="pwd">' + (S.show[i] ? esc(it.p) : '••••••••') + '</span></td>'
         + '<td><span>' + (it.r ? esc(it.r) : '<i class="mut">—</i>') + '</span></td>'
         + '<td class="op">'
-        +   '<button class="mini" data-act="show" data-i="' + i + '">' + (S.show[i] ? '隐藏' : '显示') + '</button>'
-        +   '<button class="mini" data-act="copyA" data-i="' + i + '">账号</button>'
-        +   '<button class="mini" data-act="copyP" data-i="' + i + '">密码</button>'
-        +   '<button class="mini" data-act="edit" data-i="' + i + '">编辑</button>'
-        +   '<button class="mini danger" data-act="del" data-i="' + i + '">删除</button>'
+        + '<button class="mini" data-act="show" data-i="'+i+'">' + (S.show[i]?'隐藏':'显示') + '</button>'
+        + '<button class="mini" data-act="copyA" data-i="'+i+'">账号</button>'
+        + '<button class="mini" data-act="copyP" data-i="'+i+'">密码</button>'
         + '</td></tr>';
     }
     tb.innerHTML = html;
     var em = document.getElementById("empty");
     if (em) em.style.display = html ? "none" : "block";
-  }
-  function updateMeta(){
     var c = document.getElementById("cnt");
     if (c) c.textContent = S.items.length + " 条";
-    var d = document.getElementById("dirty");
-    if (d) d.className = "pill warn" + (S.dirty ? "" : " off");
   }
 
-  /* ===== 编辑 ===== */
-  function openEditor(i){
-    S.editing = i;
-    var it = i >= 0 ? S.items[i] : { u:"", a:"", p:"", r:"" };
-    var box = document.getElementById("editor");
-    box.innerHTML = '<div class="mask" data-act="closeEdit"></div>'
-      + '<form class="modal" id="fe" autocomplete="off">'
-      + '<h3>' + (i >= 0 ? "编辑记录" : "新增记录") + '</h3>'
-      + '<label>网址<input name="u" value="' + esc(it.u) + '" placeholder="https://…"></label>'
-      + '<label>账号<input name="a" value="' + esc(it.a) + '"></label>'
-      + '<label>密码<input name="p" value="' + esc(it.p) + '" autocomplete="off"></label>'
-      + '<label>备注<input name="r" value="' + esc(it.r) + '"></label>'
-      + '<div class="modal-foot">'
-      + '<button type="button" class="btn" data-act="closeEdit">取消</button>'
-      + '<button type="submit" class="btn primary">确定</button>'
-      + '</div></form>';
-    var first = box.querySelector('input[name="u"]');
-    if (first) first.focus();
-
-    document.getElementById("fe").addEventListener("submit", function(e){
-      e.preventDefault();
-      var f = new FormData(e.target);
-      var obj = { u:(f.get("u")||"").trim(), a:(f.get("a")||"").trim(), p:f.get("p")||"", r:(f.get("r")||"").trim() };
-      if (!obj.u && !obj.a && !obj.p){ toast("至少填写网址 / 账号 / 密码"); return; }
-      if (S.editing >= 0) S.items[S.editing] = obj; else S.items.push(obj);
-      S.dirty = true;
-      closeEditor(); paintRows(); updateMeta();
-    });
-  }
-  function closeEditor(){
-    var box = document.getElementById("editor");
-    if (box) box.innerHTML = "";
-    S.editing = -1;
-  }
-
-  /* ===== 生成 pool.dat ===== */
-  function poolString(){
-    return JSON.stringify(DATA);
-  }
-
-  function openPool(){
-    var str = poolString();
-    var box = document.getElementById("editor");
-    if (!box){ return; }
-    box.innerHTML = '<div class="mask" data-act="closePool"></div>'
-      + '<form class="modal" onsubmit="return false">'
-      + '<h3>pool.dat 内容</h3>'
-      + '<p>下载覆盖仓库里的 pool.dat（或全选复制粘贴进去），a.html 不用改。</p>'
-      + '<textarea id="poolText" readonly>' + esc(str) + '</textarea>'
-      + '<div class="modal-foot">'
-      + '<button type="button" class="btn" data-act="copyPool">复制</button>'
-      + '<button type="button" class="btn primary" data-act="dlPool">下载 pool.dat</button>'
-      + '<button type="button" class="btn" data-act="closePool">关闭</button>'
-      + '</div></form>';
-  }
-
-  function downloadPool(){
-    var blob = new Blob([poolString()], { type: "text/plain;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = POOL;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
-  }
-
-  var saving = false;
-  function savePool(){
-    if (saving || !S.key) return;
-    saving = true;
-    toast("正在生成…");
-    seal(S.items, S.key).then(function(pack){
-      DATA.mark = pack.mark; DATA.payload = pack.payload; DATA.checkTag = pack.checkTag;
-      S.dirty = false; saving = false;
-      updateMeta();
-      openPool();
-    }).catch(function(){
-      saving = false;
-      toast("生成失败");
-    });
-  }
-
-  /* ===== 交互 ===== */
   app.addEventListener("click", function(e){
     var t = e.target.closest("[data-act]");
     if (!t || !app.contains(t)) return;
     var act = t.getAttribute("data-act");
     var i = parseInt(t.getAttribute("data-i"), 10);
-
-    if (act === "add") openEditor(-1);
-    else if (act === "edit") openEditor(i);
-    else if (act === "closeEdit") closeEditor();
-    else if (act === "show"){ S.show[i] = !S.show[i]; paintRows(); }
+    if (act === "show"){ S.show[i] = !S.show[i]; paintRows(); }
     else if (act === "copyA") copy(S.items[i] ? S.items[i].a : "");
     else if (act === "copyP") copy(S.items[i] ? S.items[i].p : "");
-    else if (act === "del"){
-      if (confirm("删除这条记录？")){
-        S.items.splice(i, 1); S.dirty = true; paintRows(); updateMeta();
-      }
-    }
-    else if (act === "save") savePool();
-    else if (act === "closePool") closeEditor();
-    else if (act === "copyPool") copy(poolString());
-    else if (act === "dlPool") downloadPool();
     else if (act === "lock"){ S.key = null; S.items = []; S.view = "gate"; render(); }
-    else if (act === "retry") boot();
-    else if (act === "loadText"){
-      var ta = document.getElementById("raw");
-      if (!ta || !acceptText(ta.value)) say("内容无法识别");
-    }
   });
-
   app.addEventListener("input", function(e){
     if (e.target.id === "q"){ S.q = e.target.value; paintRows(); }
   });
@@ -604,4 +344,3 @@
 </script>
 </body>
 </html>
-<!-- （注：内容由AI生成） -->
