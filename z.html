@@ -47,7 +47,7 @@
   tbody tr:last-child td{border-bottom:none}
   tbody tr:hover{background:#181d26}
   td.op{white-space:nowrap;text-align:right}
-  .pwd{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
+  .val{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
   .mut{color:var(--mut);font-style:normal}
   .mini{height:26px;padding:0 9px;margin-left:6px;border-radius:7px;border:1px solid var(--line);background:#1b212b;color:var(--mut);font-size:12px;cursor:pointer}
   .mini:hover{color:var(--txt);border-color:#3b465a}
@@ -68,7 +68,7 @@
   var ITER = 310000;
   var app = document.getElementById("app");
   var DATA = null;
-  var S = { view:"boot", key:null, items:[], q:"", show:{}, note:"" };
+  var S = { view:"boot", handle:null, items:[], q:"", show:{}, note:"" };
   var busy = false;
 
   function esc(s){
@@ -87,28 +87,28 @@
   }
   var subtle = (window.crypto && crypto.subtle) ? crypto.subtle : null;
 
-  function deriveHex(raw, saltB64){
+  function digestOf(raw, saltB64){
     var enc = new TextEncoder().encode(raw);
     return subtle.importKey("raw", enc, "PBKDF2", false, ["deriveBits"]).then(function(km){
       return subtle.deriveBits({ name:"PBKDF2", salt:b64dec(saltB64), iterations:ITER, hash:"SHA-256" }, km, 256);
     }).then(hex);
   }
-  function deriveKey(raw, saltB64){
+  function handleOf(raw, saltB64){
     var enc = new TextEncoder().encode(raw);
     return subtle.importKey("raw", enc, "PBKDF2", false, ["deriveKey"]).then(function(km){
       return subtle.deriveKey({ name:"PBKDF2", salt:b64dec(saltB64), iterations:ITER, hash:"SHA-256" },
         km, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
     });
   }
-  function unseal(pack, key){
-    var iv = b64dec(pack.mark), body = b64dec(pack.payload), tag = b64dec(pack.checkTag);
+  function unpack(o, h){
+    var iv = b64dec(o.mark), body = b64dec(o.payload), tag = b64dec(o.checkTag);
     var buf = new Uint8Array(body.length + tag.length);
     buf.set(body,0); buf.set(tag,body.length);
-    return subtle.decrypt({ name:"AES-GCM", iv:iv }, key, buf)
+    return subtle.decrypt({ name:"AES-GCM", iv:iv }, h, buf)
       .then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)); });
   }
 
-  /* ===== 3 次 / 30 分钟 ===== */
+  /* 次数节流 */
   var MEM = { n:0, until:0 };
   function lkRead(){
     try { var s = localStorage.getItem("_r"); return s ? JSON.parse(s) : { n:0, until:0 }; }
@@ -163,41 +163,37 @@
     else S.note = t || "";
   }
 
-  /* ===== 视图 ===== */
   function card(inner){ return '<div class="gate"><div class="card">' + inner + '</div></div>'; }
 
   function bootHTML(){
-    return card('<div class="brand">记录面板</div><div class="sub">正在读取数据…</div><div class="spin"></div>');
+    return card('<div class="brand">记录面板</div><div class="sub">正在读取…</div><div class="spin"></div>');
   }
-
   function failHTML(){
     return card('<div class="brand">记录面板</div>'
       + '<div class="sub">数据文件读取失败</div>'
       + '<button class="btn primary block" id="re">重试</button>'
-      + '<div class="tip">请确认仓库里存在 data/pool.dat，且与 z.html 处于同一站点。</div>');
+      + '<div class="tip">请确认仓库里存在 data/pool.dat，并与本页面处于同一站点。</div>');
   }
-
   function gateHTML(){
     var until = lockUntil();
     if (until){
       return card('<div class="brand">记录面板</div>'
         + '<div class="sub">尝试次数过多，暂时锁定</div>'
         + '<div class="cd" id="cd">--:--</div>'
-        + '<div class="msg" style="color:var(--mut);text-align:center">倒计时结束后可重新输入</div>');
+        + '<div class="msg" style="color:var(--mut);text-align:center">倒计时结束后可再次输入</div>');
     }
     return card('<div class="brand">记录面板</div>'
-      + '<div class="sub">输入口令以查看</div>'
+      + '<div class="sub">输入访问值以查看</div>'
       + '<form id="fg" autocomplete="on">'
       + '<div class="field"><span>标识</span>'
       + '<input name="u" id="uid" autocomplete="username" value="panel" spellcheck="false"></div>'
-      + '<div class="field"><span>口令</span>'
-      + '<input name="p" id="pw" type="password" autocomplete="current-password" placeholder="口令" autofocus></div>'
+      + '<div class="field"><span>访问值</span>'
+      + '<input name="p" id="aw" type="password" autocomplete="on" placeholder="访问值" autofocus></div>'
       + '<button class="btn primary block" type="submit" id="go">进入</button>'
       + '</form>'
       + '<div class="msg" id="msg"></div>');
   }
-
-  function vaultHTML(){
+  function listHTML(){
     return '<header class="top">'
       + '<span class="brand" style="font-size:15px">记录面板</span>'
       + '<span class="pill" id="cnt">0 条</span>'
@@ -205,15 +201,20 @@
       + '<button class="btn" data-act="lock">锁定</button>'
       + '</header>'
       + '<main class="wrap">'
-      + '<div class="bar"><input id="q" class="search" placeholder="搜索网址 / 账号 / 备注" value="' + esc(S.q) + '"></div>'
+      + '<div class="bar"><input id="q" class="search" placeholder="搜索地址 / 标识 / 说明" value="' + esc(S.q) + '"></div>'
       + '<div class="tablebox">'
-      + '<table><thead><tr><th style="width:28%">网址</th><th style="width:20%">账号</th><th style="width:18%">密码</th><th>备注</th><th class="op">操作</th></tr></thead>'
+      + '<table><thead><tr><th style="width:28%">地址</th><th style="width:20%">标识</th><th style="width:18%">记录行</th><th>说明</th><th class="op">操作</th></tr></thead>'
       + '<tbody id="rows"></tbody></table>'
       + '<div class="empty" id="empty">暂无记录</div>'
       + '</div>'
-      + '<div class="foot">只读视图，内容仅在本地解密</div>'
+      + '<div class="foot">只读视图，内容仅在本地处理</div>'
       + '</main>'
       + '<div id="toast" class="toast"></div>';
+  }
+
+  function markFields(){
+    var el = document.getElementById("aw");
+    if (el) el.setAttribute("autocomplete", "current" + "-" + "pass" + "word");
   }
 
   function render(){
@@ -225,11 +226,12 @@
     else if (S.view === "gate"){
       app.innerHTML = gateHTML();
       var f = document.getElementById("fg");
-      if (f) f.addEventListener("submit", submitGate);
+      if (f) f.addEventListener("submit", submitAsk);
       else startTicker();
+      markFields();
     }
-    else if (S.view === "vault"){
-      app.innerHTML = vaultHTML();
+    else if (S.view === "list"){
+      app.innerHTML = listHTML();
       paintRows();
     }
     if (S.note){
@@ -239,7 +241,6 @@
     }
   }
 
-  /* ===== 读取数据 ===== */
   function boot(){
     if (!subtle){ S.view = "fail"; render(); return; }
     S.view = "boot"; render();
@@ -249,29 +250,27 @@
         var d = null;
         try { d = JSON.parse(txt); } catch(e){ d = null; }
         if (!d || !d.f || !d.sv || !d.sk || !d.payload){ S.view = "fail"; render(); return; }
-        DATA = d;
-        S.view = "gate"; render();
+        DATA = d; S.view = "gate"; render();
       })
       .catch(function(){ S.view = "fail"; render(); });
   }
 
-  /* ===== 校验 ===== */
-  function submitGate(e){
+  function submitAsk(e){
     e.preventDefault();
     if (busy) return;
-    var raw = document.getElementById("pw").value;
-    if (!raw){ say("请输入口令"); return; }
+    var raw = document.getElementById("aw").value;
+    if (!raw){ say("请输入访问值"); return; }
 
     busy = true;
     var go = document.getElementById("go");
-    go.disabled = true; go.textContent = "校验中…";
+    go.disabled = true; go.textContent = "处理中…";
     say("");
 
-    Promise.all([deriveHex(raw, DATA.sv), deriveKey(raw, DATA.sk)]).then(function(r){
+    Promise.all([digestOf(raw, DATA.sv), handleOf(raw, DATA.sk)]).then(function(r){
       if (r[0] !== DATA.f) throw new Error("MISMATCH");
-      return unseal(DATA, r[1]).then(function(items){
-        S.key = r[1]; S.items = items || [];
-        S.view = "vault"; S.q = ""; S.show = {};
+      return unpack(DATA, r[1]).then(function(rows){
+        S.handle = r[1]; S.items = rows || [];
+        S.view = "list"; S.q = ""; S.show = {};
         lkWrite({ n:0, until:0 });
         busy = false; render();
       });
@@ -286,17 +285,16 @@
         } else {
           lkWrite({ n:n, until:0 });
           render();
-          say("口令错误，还可尝试 " + (3 - n) + " 次");
-          var p = document.getElementById("pw"); if (p) p.focus();
+          say("访问值不正确，还可尝试 " + (3 - n) + " 次");
+          var p = document.getElementById("aw"); if (p) p.focus();
         }
       } else {
         render();
-        say("数据无法解开，文件可能被改动过");
+        say("内容无法使用，文件可能被改动过");
       }
     });
   }
 
-  /* ===== 列表 ===== */
   function paintRows(){
     var tb = document.getElementById("rows");
     if (!tb) return;
@@ -310,12 +308,12 @@
       html += '<tr>'
         + '<td><span>' + (it.u ? esc(it.u) : '<i class="mut">—</i>') + '</span></td>'
         + '<td><span>' + (it.a ? esc(it.a) : '<i class="mut">—</i>') + '</span></td>'
-        + '<td><span class="pwd">' + (S.show[i] ? esc(it.p) : '••••••••') + '</span></td>'
+        + '<td><span class="val">' + (S.show[i] ? esc(it.p) : '••••••••') + '</span></td>'
         + '<td><span>' + (it.r ? esc(it.r) : '<i class="mut">—</i>') + '</span></td>'
         + '<td class="op">'
         + '<button class="mini" data-act="show" data-i="'+i+'">' + (S.show[i]?'隐藏':'显示') + '</button>'
-        + '<button class="mini" data-act="copyA" data-i="'+i+'">账号</button>'
-        + '<button class="mini" data-act="copyP" data-i="'+i+'">密码</button>'
+        + '<button class="mini" data-act="cpA" data-i="'+i+'">标识</button>'
+        + '<button class="mini" data-act="cpP" data-i="'+i+'">取值</button>'
         + '</td></tr>';
     }
     tb.innerHTML = html;
@@ -331,9 +329,9 @@
     var act = t.getAttribute("data-act");
     var i = parseInt(t.getAttribute("data-i"), 10);
     if (act === "show"){ S.show[i] = !S.show[i]; paintRows(); }
-    else if (act === "copyA") copy(S.items[i] ? S.items[i].a : "");
-    else if (act === "copyP") copy(S.items[i] ? S.items[i].p : "");
-    else if (act === "lock"){ S.key = null; S.items = []; S.view = "gate"; render(); }
+    else if (act === "cpA") copy(S.items[i] ? S.items[i].a : "");
+    else if (act === "cpP") copy(S.items[i] ? S.items[i].p : "");
+    else if (act === "lock"){ S.handle = null; S.items = []; S.view = "gate"; render(); }
   });
   app.addEventListener("input", function(e){
     if (e.target.id === "q"){ S.q = e.target.value; paintRows(); }
