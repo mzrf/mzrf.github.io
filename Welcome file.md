@@ -644,7 +644,8 @@ x(τ) 是一个宽 10 ns、幅度 1 的矩形脉冲。雷达发射的矩形脉�
 
 `**工程坑点**　仿真不收敛时，第一反应应该是检查初值与尺度，而不是加迭代次数。电路里 pF 与 F、GHz 与 Hz 混用会让雅可比矩阵条件数爆炸，求解器原地打转。另一个坑是把「残差很小」当成「解对了」：残差小只说明这一步没动，可能停在局部极小值，换个初值再跑一次才踏实。`
 
+`转载自[射频学堂](https://rfxuetang.com/agents/mathrf_learn/index.html)`
 `射频学堂 · 知识型 Agent ｜ 内容为工程教学整理，具体项目请以器件手册、仿真与实测为准。   遇到问题或想要下一课的主题，欢迎在公众号留言。   [← 射频知识库与学习资源](../../index.html#library)
 <!--stackedit_data:
-eyJoaXN0b3J5IjpbNzM1MDM1NDgyXX0=
+eyJoaXN0b3J5IjpbLTEzMjE4OTk3MDBdfQ==
 -->
