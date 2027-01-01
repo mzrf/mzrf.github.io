@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T20:09:29.083Z",
+  "generatedAt": "2027-01-01T20:23:58.771Z",
   "source": "天天基金（东方财富）pingzhongdata",
   "starRule": "近5年净值分位：≤20% 5星，≤40% 4星，≤60% 3星，≤80% 2星，>80% 1星",
   "funds": [
@@ -4239,7 +4239,7 @@
       "code": "007474",
       "name": "华夏创业板成长ETF联接A",
       "note": "华夏创业板成长A",
-      "rate": "0.12",
+      "rate": "0.03",
       "minPurchase": "10",
       "firstDate": "2019-06-26",
       "latest": {
@@ -9645,7 +9645,7 @@
       "code": "000932",
       "name": "前海开源睿远稳健增利混合A",
       "note": "中证主要消费指数",
-      "rate": "0.12",
+      "rate": "0.05",
       "minPurchase": "10",
       "firstDate": "2015-01-14",
       "latest": {
@@ -12358,7 +12358,7 @@
       "code": "020602",
       "name": "易方达中证红利低波动ETF联接发起式A",
       "note": "易方达红利低波A",
-      "rate": "0.12",
+      "rate": "0.03",
       "minPurchase": "10",
       "firstDate": "2024-03-12",
       "latest": {
